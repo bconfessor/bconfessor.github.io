@@ -466,11 +466,28 @@
     .js [data-reveal] { opacity: 1; transform: none; }
   }
 </style>
+
+<style id="language-polish">
+  .lang-switch .flag { display:inline-flex; width:20px; height:14px; flex:none; overflow:hidden; border-radius:2px; box-shadow:0 0 0 1px rgba(255,255,255,.28); }
+  .lang-switch .flag svg { display:block; width:100%; height:100%; }
+  .lang-switch label { gap:6px; }
+  body.lang-ja { font-family: "Noto Sans JP", "Nunito", "Segoe UI", system-ui, sans-serif; }
+  body.lang-ja h1, body.lang-ja h2, body.lang-ja h3, body.lang-ja .brand,
+  body.lang-ja .btn, body.lang-ja .nav ul a, body.lang-ja .badge,
+  body.lang-ja .chip, body.lang-ja .date, body.lang-ja .repo b,
+  body.lang-ja .pub .year { font-family: "Noto Sans JP", "Space Grotesk", sans-serif; letter-spacing: 0; }
+  body.lang-ja .hero h1 { letter-spacing: -.03em; }
+  @media (max-width: 640px) {
+    .lang-switch label { padding: 0 7px; }
+    .lang-switch .flag { width:18px; height:12px; }
+  }
+</style>
+
 </head>
 <body>
 
 <header>
-  <nav class="nav" id="nav" aria-label="Main">
+  <nav class="nav" id="nav" aria-label="Main" data-label-en="Main" data-label-ja="メインメニュー">
     <a class="brand" href="#top" aria-label="Brian Confessor, back to top">Brian Confessor</a>
     <ul id="nav-links">
       <li><a href="#about">About</a></li>
@@ -484,11 +501,11 @@
 
     <div class="nav-tools">
       <div class="lang-switch" role="radiogroup" aria-label="Language">
-        <input type="radio" id="lang-en" name="language" value="en" checked>
-        <label for="lang-en">🇺🇸 EN</label>
+        <input type="radio" id="lang-en" name="language" value="en" checked aria-label="English">
+        <label for="lang-en"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 40" role="img"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="9"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="15"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg></span><span>EN</span></label>
 
-        <input type="radio" id="lang-ja" name="language" value="ja">
-        <label for="lang-ja">🇯🇵 JP</label>
+        <input type="radio" id="lang-ja" name="language" value="ja" aria-label="日本語">
+        <label for="lang-ja"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 40" role="img"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="10" fill="#BC002D"/></svg></span><span>JP</span></label>
       </div>
 
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme">◐</button>
@@ -515,6 +532,7 @@
         <div class="cta-row">
           <a class="btn btn-light" href="#projects">View projects</a>
           <a class="btn btn-line" href="https://github.com/bconfessor" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-line" href="https://jp.linkedin.com/in/bconfessor" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-line" href="#contact">Contact</a>
         </div>
         <div class="cv-note">
@@ -675,6 +693,7 @@
           <div>
             <span class="badge">In development</span>
             <h3>Machina of the Unfulfilled Future</h3>
+            <b><h4>To play the latest test build, click here: <a href="machina_web/0.5.2/index.html">Machina 0.5.2 Web</a></h4></b><br>
             <p>An original story-driven location-based mobile game currently being developed in Unity for my doctoral research project. <br><br>
               A full-scale location-based game with RPG and enemy capture systems, designed to explore the relationship between gameplay preferences and social isolation risk.
               Location-Based gameplay was integrated with the MapBox API and displays Points of Interest using collected geocoordinates of landmarks around Japan. The combat and RPG systems were implemented from scratch in C#.
@@ -835,7 +854,7 @@
         <a data-reveal style="--d:.1s" href="https://scholarpeer.com/why-at-risk-hikikomori-recluses-gravitate-to-story-and-strategy-games-hikikomori/" target="_blank" rel="noopener">
           <b>ScholarPeer</b>
           <span class="meta">July 2026</span>
-          <span class="headline">Featured article on hikikomori and gameplay preferences</span>
+          <span class="headline">Hikikomori: Why At-Risk Recluses Gravitate to Story and Strategy Games</span>
         </a>
         <a data-reveal style="--d:.15s" href="https://www.linkedin.com/pulse/can-we-use-video-games-mental-health-intervention-karli-wfowf/" target="_blank" rel="noopener">
           <b>LinkedIn Pulse</b>
@@ -855,6 +874,7 @@
         <div class="cta-row">
           <a class="btn btn-green" href="mailto:brian_confessor@poli.ufrj.br">brian_confessor@poli.ufrj.br</a>
           <a class="btn btn-line" href="https://github.com/bconfessor" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-line" href="https://jp.linkedin.com/in/bconfessor" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <footer><p>© 2026 Brian Confessor</p></footer>
@@ -931,5 +951,99 @@
     document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
   }
 </script>
+
+<script id="i18n-script">
+(function () {
+  "use strict";
+  var translations = {"Main": "メインメニュー", "About": "概要", "Experience": "職務経験", "Education": "学歴", "Projects": "プロジェクト", 
+                    "Skills": "スキル", "Research": "研究", "Contact": "お問い合わせ", 
+                    "Unity Developer & XR Software Engineer": "Unityエンジニア・XRソフトウェアエンジニア", "Experienced in gameplay systems, UI programming and AR/VR applications, primarily using Unity. PhD candidate at the Nara Institute of Science and Technology, researching therapeutic applications of video games.": 
+                    "Unityを中心に、ゲームシステムの開発、UIプログラミング、AR/VRアプリケーション開発に従事。奈良先端科学技術大学院大学の博士後期課程に在籍し、ゲームの治療的応用について研究しています。", 
+                    "View projects": "制作実績を見る", "Want a summary?": "経歴の詳細はこちら", "Download CV": "履歴書をダウンロード", "Profile": "プロフィール", "Current position": "現職", 
+                    "Unity XR Engineer (intern), Premium Arts Inc.": "Unity XRエンジニア（インターン）、株式会社プレミアムアーツ", "PhD candidate, CARE Lab, Nara Institute of Science and Technology": 
+                    "奈良先端科学技術大学院大学 CAREラボ 博士後期課程", "Specialties": "専門分野", "Gameplay systems, UI programming, XR / AR / VR": "ゲームシステム、UIプログラミング、XR / AR / VR", "Languages": "語学", 
+                    "Portuguese (native), English (near-native (C2)), Spanish (B1), Japanese (N3)": "ポルトガル語（ネイティブ）、英語（ほぼネイティブ・C2）、スペイン語（B1）、日本語（N3）", "Location": "所在地", "Japan": "日本", 
+                    "Computer engineer specializing in Unity, game systems development and XR development.": "Unityを用いたゲームシステム開発およびXR開発を専門とするコンピュータエンジニアです。", 
+                    "I am a PhD candidate at the Nara Institute of Science and Technology (NAIST), where I am part of the CARE Lab, a research group that studies the therapeutic applications of video games.": 
+                    "奈良先端科学技術大学院大学（NAIST）の博士後期課程に在籍し、ゲームの治療的応用を研究するCAREラボに所属しています。", "My research examines how video games can support the resocialization of people at risk of social isolation, and I am developing my own mobile game in Unity to test our current hypotheses.": 
+                    "社会的孤立のリスクがある人々の社会復帰を、ビデオゲームがどのように支援できるかを研究しています。現在、仮説を検証するためのモバイルゲームをUnityで開発しています。", "I am also currently a Unity XR engineer intern at Premium Arts Inc, where I work on AR/VR applications.": 
+                    "また、株式会社プレミアムアーツでUnity XRエンジニアとしてインターンシップに参加し、AR/VRアプリケーションの開発に携わっています。", "I completed my Master's degree in the same laboratory in 2024. Before that, I finished my Bacherlor's in Computer and Information Engineering at the Federal University of Rio de Janeiro. I also worked on VR education software, maritime simulation and enterprise systems in Brazil.": 
+                    "2024年に同研究室で修士課程を修了しました。それ以前は、リオデジャネイロ連邦大学でコンピュータ・情報工学の学士号を取得。ブラジルでは、VR教育ソフトウェア、海事シミュレーション、企業向けシステムの開発にも携わりました。", "Areas of expertise": "専門分野", "Gameplay systems": "ゲームシステム開発", "Designed and implemented the C# combat systems and RPG collectibles systems (items, enemy capturing, etc) of a full-scale location-based game in Unity.": "Unityで開発した大規模な位置情報ゲームにおいて、C#による戦闘システムおよびアイテム・敵の捕獲などのRPG収集要素を設計・実装。", 
+                    "UI programming": "UIプログラミング", "Unity UI Toolkit and uGUI for commercial virtual and mixed reality applications, and a reusable spatial UI framework built on ScriptableObjects.": "商用VR/MRアプリケーションにおけるUnity UI ToolkitおよびuGUIの開発。ScriptableObjectを基盤とした再利用可能な空間UIフレームワークも構築。", "XR and AR/VR": "XR・AR/VR", "Commercial mixed reality development and a VR anatomy education application.": "商用MRアプリケーションおよびVR人体解剖学教育アプリケーションの開発。", "Player research": "プレイヤー研究", 
+                    "Peer-reviewed studies on the relationship between gameplay preferences and social isolation risk, published in PLOS ONE and PLOS Mental Health.": "ゲームプレイの嗜好と社会的孤立リスクの関連について査読付き研究を実施し、PLOS ONEおよびPLOS Mental Healthに論文を発表。", "Localization QA": "ローカライズQA", "Quality assurance for commercial games since December 2023, covering Brazilian Portuguese text, assets and UI layout.": "2023年12月より商用ゲームの品質保証を担当。ブラジルポルトガル語のテキスト、アセット、UIレイアウトを検証。", "Roles in game development, XR, simulation and enterprise software, most recent first.": 
+                    "ゲーム開発、XR、シミュレーション、業務用ソフトウェア分野での職務経験を新しい順に掲載しています。", "Unity XR Engineer (Intern)": "Unity XRエンジニア（インターン）", "Apr 2026 – present": "2026年4月～現在", "Tokyo (remote)": "東京（リモート）", "Develop and maintain user interfaces for commercial mixed reality applications using Unity UI Toolkit and uGUI.": "Unity UI ToolkitおよびuGUIを使用し、商用MRアプリケーションのユーザーインターフェースを開発・保守。", "Implement new UI features and usability improvements in collaboration with design team.": "デザインチームと連携し、新しいUI機能やユーザビリティの改善を実装。", 
+                    "Contribute to the requirement building, architecture and implementation of production Unity XR applications for commercial clients.": "商用クライアント向けUnity XRアプリケーションの要件定義、設計・アーキテクチャ、実装に貢献。", "Localization Quality Assurance (part-time)": "ローカライズQA（パートタイム）", "Dec 2023 – present": "2023年12月～現在", "Osaka": "大阪", "Identify linguistic defects and UI issues in Brazilian Portuguese builds of commercial games.": "商用ゲームのブラジルポルトガル語版における言語上の不具合やUIの問題を特定。", 
+                    "Work with development teams on text-to-asset mapping and verify text placement across screen resolutions and different text boxes.": "開発チームと連携してテキストとアセットの対応関係を確認し、画面解像度やテキストボックスごとの表示位置を検証。", "Official game credits": "公式クレジット掲載作品", "Senior Unity Developer": "シニアUnityエンジニア", "Jul – Aug 2021": "2021年7月～8月", "Remote": "リモート", "Built a VR anatomical education system with dynamic data-binding between 3D human models and interactive UI panels.": "3D人体モデルとインタラクティブなUIパネルを動的にデータ連携させるVR解剖学教育システムを開発。", 
+                    "Led a small team in migrating a VR application from Unreal Engine to Unity, and designed a reusable spatial UI framework using ScriptableObjects.": "小規模チームを率いてVRアプリケーションをUnreal EngineからUnityへ移行。ScriptableObjectを用いた再利用可能な空間UIフレームワークを設計。", "Application Development Analyst": "アプリケーション開発アナリスト", "Mar – Jun 2021": "2021年3月～6月", "Rio de Janeiro": "リオデジャネイロ", "Developed enterprise cloud integration solutions with Oracle Integration Cloud.": "Oracle Integration Cloudを用いた企業向けクラウド連携ソリューションを開発。", "IT Manager / Lead Developer": 
+                    "ITマネージャー／リード開発者", "Jul 2018 – Dec 2020": "2018年7月～2020年12月", "Led software development and IT operations, designing internal databases and systems in Node.js, SQL, C# and VBA.": "ソフトウェア開発とIT運用を統括し、Node.js、SQL、C#、VBAを用いた社内データベースおよびシステムを設計。", "Developer Intern (part-time)": "開発インターン（パートタイム）", "Mar – Sep 2017": "2017年3月～9月", "Engineered a physics-based buoy and rope system in Unity, with tension limits, fluid buoyancy and oil-spill interaction.": "張力制限、流体浮力、油流出との相互作用を備えた、物理ベースのブイ・ロープシステムをUnityで開発。", "Developed a multi-camera virtual CCTV system for maritime navigation simulations.": "海上航行シミュレーション用のマルチカメラ仮想監視カメラシステムを開発。", "Research Intern": "研究インターン", "Mar – Sep 2016": "2016年3月～9月", "Co-developed a C++ and Java game design tool that translates VGDL into prototypes for non-technical designers.": "VGDLをプロトタイプに変換し、プログラミング知識のないデザイナーでも利用できるC++/Java製ゲームデザインツールを共同開発。", "Graduate research at the Nara Institute of Science and Technology and a bachelor's degree in computer engineering.": "奈良先端科学技術大学院大学での大学院研究、およびコンピュータ工学の学士課程。", "In progress": "在籍中", "PhD, Cybernetics and Reality Engineering (CARE) Lab": "博士後期課程（サイバネティクス・リアリティ工学／CAREラボ）", "Oct 2024 – Sep 2027 (expected)": "2024年10月～2027年9月（修了予定）", "Research theme: therapeutic applications of location-based games on hikikomori resocialization.": "研究テーマ：ひきこもり状態にある人々の社会復帰に向けた位置情報ゲームの治療的応用。", "Completed": "修了", "Master's Degree, CARE Lab": "修士課程（CAREラボ）", "Oct 2022 – Sep 2024": "2022年10月～2024年9月", "Master's thesis": "修士論文", "Therapeutic Applications of Video Games on Hikikomori Resocialization": "ひきこもり状態にある人々の社会復帰に向けたビデオゲームの治療的応用", "Preceded by a research student period, Apr – Sep 2022.": "2022年4月～9月に研究生として在籍。", "BSc, Computer Engineering": "学士課程（コンピュータ工学）", "Mar 2012 – May 2019": "2012年3月～2019年5月", "Year abroad at Goldsmiths, University of London, 2015–2016.": "2015年～2016年にロンドン大学ゴールドスミス校へ交換留学。", "Final project": "卒業制作", "Selected game and XR work, from research prototypes to VR software.": "研究用プロトタイプからVRソフトウェアまで、ゲームおよびXR分野の主な制作実績を紹介します。", "To play the latest test build, cilck here: ": "最新のテストビルドはこちらからプレイできます：", "Machina 0.5.2 Web": "Machina 0.5.2 Web版", 
+                    "An original story-driven location-based mobile game currently being developed in Unity for my doctoral research project.": "博士研究プロジェクトとしてUnityで開発中の、オリジナルストーリーを軸とした位置情報モバイルゲームです。", 
+                    "A full-scale location-based game with RPG and enemy capture systems, designed to explore the relationship between gameplay preferences and social isolation risk.": "ゲームプレイの嗜好と社会的孤立リスクの関係を探るために設計した、RPG要素と敵の捕獲システムを備える本格的な位置情報ゲームです。", 
+                    "Location-Based gameplay was integrated with the MapBox API and displays Points of Interest using collected geocoordinates of landmarks around Japan. The combat and RPG systems were implemented from scratch in C#.": "Mapbox APIと位置情報ゲームプレイを統合し、日本各地のランドマークの座標データを利用してPOI（地点情報）を表示します。戦闘およびRPGシステムはC#でゼロから実装しました。", 
+                    "Each character embodies a distinct philosophy and view of life personal freedom and happiness, and the narrative is structured around their choices and consequences to resonate with the target audience.": "各キャラクターは、人生、個人の自由、幸福についてそれぞれ異なる哲学や価値観を持っています。物語は登場人物の選択とその結果を軸に展開し、想定するプレイヤー層に響く内容を目指しています。", "Location-Based gameplay": "位置情報ゲームプレイ", "RPG and enemy capture systems": "RPG・敵捕獲システム", "Narrative design": "シナリオ設計", "Mobile": "モバイル", "MedRoom Anatomy (Meta Quest)": "MedRoom Anatomy（Meta Quest）", "A VR anatomy laboratory with more than 3,000 scientifically validated structures of the male and female body." : "男女の身体に関する3,000以上の科学的検証済み構造を収録したVR解剖学ラボです。", "In 2021 I worked on the development of this application as a Senior Unity Developer: with my team, I migrated the system from the beginning, from Unreal Engine to Unity, data-binding between 3D models and UI panels, and implementing a reusable spatial UI framework.": "2021年にシニアUnityエンジニアとして開発に参加。チームとともにシステム全体をUnreal EngineからUnityへ移行し、3DモデルとUIパネル間のデータ連携や、再利用可能な空間UIフレームワークの実装を担当しました。", "View on Meta Store": "Meta Storeで見る", "Gaze-controlled keyboard": "視線操作キーボード", "A browser-based virtual keyboard I developed recently on my free time. Driven entirely by eye movement and built on WebGazer.js for webcam-based gaze tracking. ": "個人開発したブラウザベースの仮想キーボードです。WebGazer.jsによるウェブカメラの視線追跡を利用し、視線だけで操作できます。", "Looking at a key for a short dwell time selects it, so the whole interface can be typed on hands-free.": "キーを一定時間見つめると選択される仕組みで、手を使わずに文字を入力できます。", "Try the demo": "デモを試す", "View repo": "リポジトリを見る", "Accessibility": "アクセシビリティ", "Eye tracking": "視線追跡", "Other projects on GitHub": "その他のGitHubプロジェクト", "Final project for my Bachelor's degree in Computer and Information Engineering at the Federal University of Rio de Janeiro (UFRJ).": "リオデジャネイロ連邦大学（UFRJ）コンピュータ・情報工学科の卒業制作。", "Card game designed with a team at Global Game Jam 2016 and implemented in Unity afterwards by myself.": "Global Game Jam 2016でチームと企画し、その後Unityで個人実装したカードゲーム。", "Virtual reality coursework for a software engineering lab class, testing the Vuforia library in Unity.": "ソフトウェア工学実験の授業で制作したVR課題。UnityでVuforiaライブラリを検証。", "Procedurally generated map experiment developed in Processing, created while studying procedural content generation.": "プロシージャルコンテンツ生成の学習時にProcessingで制作した、マップ自動生成の実験。", "All repositories on GitHub": "GitHubの全リポジトリ", "Technologies used in production, research and simulation work.": "実務、研究、シミュレーション開発で使用している技術。", "Game engines": "ゲームエンジン", "Programming languages": "プログラミング言語", "Tools and web": "ツール・Web技術", "Design and architecture": "設計・アーキテクチャ", "Object-oriented design": "オブジェクト指向設計", "Design patterns (Singleton, Observer)": "デザインパターン（Singleton、Observer）", "Specializations": "専門領域", "Gameplay mechanics": "ゲームメカニクス", "Physics simulation": "物理シミュレーション", "Japanese (intermediate, N3)": "日本語（中級・N3）", 
+                    "English (near-native, C2)": "英語（ほぼネイティブ・C2）", "Portuguese (native)": "ポルトガル語（ネイティブ）", "Spanish (intermediate, B1)": "スペイン語（中級・B1）", "Peer-reviewed publications on gameplay preferences and social isolation risk, and related media coverage.": "ゲームプレイの嗜好と社会的孤立リスクに関する査読付き論文、および関連するメディア掲載情報。", "Read paper": "論文を読む", "Media coverage": "メディア掲載",
+                    "I am interested in game development and XR positions. For inquiries about roles or collaboration, please contact me by email.": "ゲーム開発およびXR関連職に関心があります。採用や協業に関するお問い合わせは、メールにてご連絡ください。", "I am a PhD candidate at the Nara Institute of Science and Technology (NAIST), where I am part of the CARE Lab, a research group that studies the therapeutic applications of video games. \n          My research examines how video games can support the resocialization of people at risk of social isolation, and I am developing my own mobile game in Unity to test our current hypotheses.\n          I am also currently a Unity XR engineer intern at Premium Arts Inc, where I work on AR/VR applications.": 
+                    "奈良先端科学技術大学院大学（NAIST）の博士後期課程に在籍し、ゲームの治療的応用を研究するCAREラボに所属しています。研究では、社会的孤立のリスクがある人々の社会復帰をビデオゲームがどのように支援できるかを検討しており、仮説を検証するためのモバイルゲームをUnityで開発しています。また、株式会社プレミアムアーツでUnity XRエンジニアのインターンとして、AR/VRアプリケーションの開発にも携わっています。", "Premium Arts Inc. · Tokyo (remote)": "Premium Arts Inc. · 東京（リモート）", "Active Gaming Media · Osaka": "株式会社アクティブゲーミングメディア · 大阪", "MedRoom · Remote": "MedRoom · リモート", "Accenture Brazil · Rio de Janeiro": "アクセンチュア・ブラジル · リオデジャネイロ", "Galt Capital Investment Consulting · Rio de Janeiro": "Galt Capital Investment Consulting · リオデジャネイロ", "LabOceano, COPPE/UFRJ · Rio de Janeiro": "LabOceano, COPPE/UFRJ · リオデジャネイロ", "Goldsmiths, University of London · London": "ロンドン大学ゴールドスミス校 · ロンドン", "Nara Institute of Science and Technology": "奈良先端科学技術大学院大学", "Federal University of Rio de Janeiro": "リオデジャネイロ連邦大学", "In development": "開発中", "To play the latest test build, click here:": "最新のテストビルドはこちらからプレイできます：", "A full-scale location-based game with RPG and enemy capture systems, designed to explore the relationship between gameplay preferences and social isolation risk.\n              Location-Based gameplay was integrated with the MapBox API and displays Points of Interest using collected geocoordinates of landmarks around Japan. The combat and RPG systems were implemented from scratch in C#.\n              Each character embodies a distinct philosophy and view of life personal freedom and happiness, and the narrative is structured around their choices and consequences to resonate with the target audience.": "ゲームプレイの嗜好と社会的孤立リスクの関係を探るために設計した、RPG要素と敵の捕獲システムを備える本格的な位置情報ゲームです。\n              Mapbox APIと位置情報ゲームプレイを統合し、日本各地のランドマークの座標データを利用してPOI（地点情報）を表示します。戦闘およびRPGシステムはC#でゼロから実装しました。\n              各キャラクターは、人生、個人の自由、幸福についてそれぞれ異なる哲学や価値観を持っています。物語は登場人物の選択とその結果を軸に展開し、想定するプレイヤー層に響く内容を目指しています。", "A browser-based virtual keyboard I developed recently on my free time. Driven entirely by eye movement and built on WebGazer.js for webcam-based gaze tracking. \n            Looking at a key for a short dwell time selects it, so the whole interface can be typed on hands-free.": "最近、余暇時間に個人開発したブラウザベースの仮想キーボードです。WebGazer.jsによるウェブカメラの視線追跡を利用し、視線だけで操作できます。キーを一定時間見つめると選択される仕組みで、手を使わずに文字を入力できます。", "October 2026": "2026年10月", "August 2026": "2026年8月", "July 2026": "2026年7月"};
+  
+  
+  var root = document.documentElement;
+  var radios = document.querySelectorAll('input[name="language"]');
+  var originalNodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    var node = walker.currentNode;
+    var key = node.nodeValue.trim();
+    if (key && Object.prototype.hasOwnProperty.call(translations, key)) {
+      originalNodes.push({ node: node, original: node.nodeValue, key: key });
+    }
+  }
+  var originalTitle = document.title;
+  var originalDescription = document.querySelector('meta[name="description"]').content;
+  var originalOgTitle = document.querySelector('meta[property="og:title"]').content;
+  var originalOgDescription = document.querySelector('meta[property="og:description"]').content;
+  var originalTwitterTitle = document.querySelector('meta[name="twitter:title"]').content;
+  var originalTwitterDescription = document.querySelector('meta[name="twitter:description"]').content;
+
+  function setLanguage(language) {
+    var japanese = language === "ja";
+    originalNodes.forEach(function (entry) {
+      var leading = entry.original.match(/^\s*/)[0];
+      var trailing = entry.original.match(/\s*$/)[0];
+      entry.node.nodeValue = leading + (japanese ? translations[entry.key] : entry.key) + trailing;
+    });
+    root.lang = japanese ? "ja" : "en";
+    document.body.classList.toggle("lang-ja", japanese);
+    document.title = japanese
+      ? "Brian Confessor — Unity・XRソフトウェアエンジニア"
+      : originalTitle;
+    document.querySelector('meta[name="description"]').content = japanese
+      ? "Brian Confessorのポートフォリオ。Unity開発者、XRソフトウェアエンジニア、奈良先端科学技術大学院大学博士後期課程。ゲームシステム、UIプログラミング、AR/VRアプリケーション開発。"
+      : originalDescription;
+    document.querySelector('meta[property="og:title"]').content = japanese
+      ? "Brian Confessor — Unityエンジニア・XRソフトウェアエンジニア" : originalOgTitle;
+    document.querySelector('meta[property="og:description"]').content = japanese
+      ? "ゲームシステム、UIプログラミング、AR/VRアプリケーション開発。奈良先端科学技術大学院大学博士後期課程。" : originalOgDescription;
+    document.querySelector('meta[name="twitter:title"]').content = japanese
+      ? "Brian Confessor — Unityエンジニア・XRソフトウェアエンジニア" : originalTwitterTitle;
+    document.querySelector('meta[name="twitter:description"]').content = japanese
+      ? "ゲームシステム、UIプログラミング、AR/VRアプリケーション開発。" : originalTwitterDescription;
+    radios.forEach(function (radio) { radio.checked = radio.value === language; });
+    try { localStorage.setItem("language", language); } catch (e) {}
+  }
+
+  radios.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      if (radio.checked) setLanguage(radio.value);
+    });
+  });
+
+  var preferred = "en";
+  try {
+    var savedLanguage = localStorage.getItem("language");
+    if (savedLanguage === "en" || savedLanguage === "ja") preferred = savedLanguage;
+  } catch (e) {}
+  setLanguage(preferred);
+})();
+</script>
+
 </body>
 </html>
