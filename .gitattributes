@@ -1,0 +1,5 @@
+machina_web/0.5.2/Build/*.data filter=lfs diff=lfs merge=lfs -text
+machina_web/0.5.2/Build/*.wasm filter=lfs diff=lfs merge=lfs -text
+machina_web/0.5.2/Build/*.js filter=lfs diff=lfs merge=lfs -text
+*.data.gz filter=lfs diff=lfs merge=lfs -text
+machina_web/0.5.2/Build/*.data.gz filter=lfs diff=lfs merge=lfs -text
