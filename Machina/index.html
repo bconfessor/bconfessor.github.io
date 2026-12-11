@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Michroma&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -106,6 +106,33 @@
   .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
   .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
   .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .header-tools{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+
+  /* ---------- LANGUAGE SWITCH ---------- */
+  .lang-switch{
+    display:inline-flex; align-items:center; gap:2px; padding:3px;
+    background:var(--bg-panel-alt);
+    border:1px solid var(--line);
+  }
+  .lang-switch input{position:absolute; opacity:0; pointer-events:none;}
+  .lang-switch label{
+    display:inline-flex; align-items:center; gap:5px;
+    min-height:34px; padding:0 8px;
+    color:var(--text-dim);
+    font-family:var(--font-body);
+    font-size:.62rem; letter-spacing:.06em;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+  }
+  .lang-switch label:hover{color:var(--mint-soft);}
+  .lang-switch input:checked + label{background:var(--mint); color:#03130e;}
+  .lang-switch input:focus-visible + label{outline:2px solid var(--mint-soft); outline-offset:2px;}
+  .lang-switch .flag{
+    display:inline-flex; width:20px; height:14px; flex:none; overflow:hidden;
+    box-shadow:0 0 0 1px rgba(127,233,201,.28);
+  }
+  .lang-switch .flag svg{display:block; width:100%; height:100%;}
 
   /* ---------- NAV DROPDOWN ---------- */
   #nav-panel{
@@ -307,6 +334,22 @@
   .footer-links a:hover, .footer-links a:focus-visible{ background:var(--mint); color:#03130e; border-color:var(--mint); }
   .footer-links svg{ width:16px; height:16px; stroke:currentColor; flex-shrink:0; }
 
+  .apk-links{ display:flex; flex-direction:column; gap:10px; margin:8px 0 4px; }
+  .apk-links a{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px;
+    border:1px solid var(--mint-dim);
+    background:var(--bg-panel-alt);
+    font-family:var(--font-body);
+    font-size:.68rem;
+    letter-spacing:.04em;
+    color:var(--mint-soft);
+    text-decoration:none;
+    transition:background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .apk-links a::after{ content:"↓"; font-family:var(--font-head); }
+  .apk-links a:hover, .apk-links a:focus-visible{ background:var(--mint); color:#03130e; border-color:var(--mint); }
+
   .footer-fine{
     margin-top:30px;
     text-align:center;
@@ -322,9 +365,36 @@
     outline-offset:2px;
   }
 
+  /* ---------- JAPANESE TYPOGRAPHY ---------- */
+  body.lang-ja{ font-family:"Noto Sans JP", var(--font-body), sans-serif; }
+  body.lang-ja .brand, body.lang-ja h1, body.lang-ja h2,
+  body.lang-ja .eyebrow, body.lang-ja .tagline, body.lang-ja .hero-sub,
+  body.lang-ja .card p, body.lang-ja .dev-bio, body.lang-ja .footer-fine,
+  body.lang-ja .img-slot span,
+  body.lang-ja .tier-tag, body.lang-ja .log-index,
+  body.lang-ja .nav-list a, body.lang-ja .nav-list a small, body.lang-ja .status-line,
+  body.lang-ja .dev-name, body.lang-ja .dev-eyebrow,
+  body.lang-ja .footer-links a, body.lang-ja .apk-links a,
+  body.lang-ja .lang-switch label{
+    font-family:"Noto Sans JP", var(--font-head), sans-serif;
+    letter-spacing:0;
+  }
+  body.lang-ja .title{ letter-spacing:0; }
+
   @media (min-width:640px){
     .footer-links{ flex-direction:row; justify-content:center; }
     .footer-links a{ flex:1; max-width:240px; }
+    .apk-links{ flex-direction:row; }
+    .apk-links a{ flex:1; }
+  }
+
+  @media (max-width:420px){
+    .header-row{ padding:12px 14px; }
+    .brand{ font-size:.8rem; }
+    .header-tools{ gap:6px; }
+    .lang-switch label{ padding:0 6px; font-size:.56rem; }
+    .lang-switch .flag{ width:16px; height:11px; }
+    .burger{ width:38px; height:38px; }
   }
 </style>
 </head>
@@ -333,9 +403,17 @@
 <header>
   <div class="header-row">
     <a href="#top" class="brand"><span class="brand-dot"></span>MACHINA // U.F.</a>
-    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open navigation">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-tools">
+      <div class="lang-switch" role="radiogroup" aria-label="Language">
+        <input type="radio" id="lang-en" name="language" value="en" checked aria-label="English">
+        <label for="lang-en"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 40" role="img"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="9"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="15"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg></span><span>EN</span></label>
+        <input type="radio" id="lang-ja" name="language" value="ja" aria-label="日本語">
+        <label for="lang-ja"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 40" role="img"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="10" fill="#BC002D"/></svg></span><span>JP</span></label>
+      </div>
+      <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="nav-panel" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <nav id="nav-panel">
     <div class="nav-list">
@@ -346,6 +424,7 @@
       <a href="#dark-secret" style="--nav-c:var(--crimson)" data-nav>LOG_04 <small>A dark secret lurks beyond the horizon...</small></a>
       <a href="#personnel" style="--nav-c:var(--purple)" data-nav>LOG_05 <small>Personnel file</small></a>
       <a href="#systems" style="--nav-c:var(--mint)" data-nav>LOG_06 <small>Systems online</small></a>
+      <a href="#downloads" style="--nav-c:var(--mint)" data-nav>LOG_07 <small>Download the Android build</small></a>
       <a href="#about-dev" class="dev-link" data-nav>ABOUT <small>The developer</small></a>
     </div>
   </nav>
@@ -529,6 +608,27 @@
 
 
 
+  <section class="card-section" id="downloads" style="--tier-c:var(--mint); --tier-bg:rgba(127,233,201,.1); --frame-c:var(--mint)">
+    <div class="wrap">
+      <div class="card frame">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <div class="tag-row">
+          <span class="tier-tag">LOG_07 // DOWNLOAD</span>
+          <span class="log-index">ANDROID</span>
+        </div>
+        <h2>Take the build with you</h2>
+        <p>Alternatively, download one of the latest .apk here (Android only):</p>
+        <div class="apk-links">
+          <a href="../machina_apk/Machina-v0.5.4.apk" download>Machina v0.5.4 Android build</a>
+          <a href="../machina_apk/Machina-v0.5.3.apk" download>Machina v0.5.3 Android build</a>
+        </div>
+        <div class="status-line"><span>BUILD ARCHIVE</span><span class="qty">APK // ANDROID</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
 </main>
 
 <footer id="about-dev">
@@ -546,7 +646,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
         Source code
       </a>
-      <a href="index.html" rel="noopener">
+      <a href="../index.html" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
         Back to the portfolio
       </a>
@@ -560,15 +660,21 @@
   const burger = document.getElementById('burgerBtn');
   const navPanel = document.getElementById('nav-panel');
 
+  function navLabel(open){
+    const japanese = document.documentElement.lang === 'ja';
+    if(japanese) return open ? 'ナビゲーションを閉じる' : 'ナビゲーションを開く';
+    return open ? 'Close navigation' : 'Open navigation';
+  }
+
   function closeNav(){
     navPanel.classList.remove('open');
     burger.setAttribute('aria-expanded','false');
-    burger.setAttribute('aria-label','Open navigation');
+    burger.setAttribute('aria-label', navLabel(false));
   }
   function openNav(){
     navPanel.classList.add('open');
     burger.setAttribute('aria-expanded','true');
-    burger.setAttribute('aria-label','Close navigation');
+    burger.setAttribute('aria-label', navLabel(true));
   }
 
   burger.addEventListener('click', () => {
@@ -590,6 +696,195 @@
       closeNav();
     }
   });
+</script>
+
+<script type="application/json" id="i18n-data">
+{
+  "translations": {
+    "MACHINA // U.F.": "マキナ // U.F.",
+    "Live feed / trailer": "ライブ配信／トレーラー",
+    "Exploration-first narrative": "探索重視の物語",
+    "Match-3 battle your way to the truth": "マッチ3バトルで真実へ",
+    "A call for help from the...future?": "……未来からの救援要請？",
+    "A dark secret lurks beyond the horizon...": "地平線の先に潜む暗い秘密……",
+    "Personnel file": "人事情報ファイル",
+    "Systems online": "システム稼働中",
+    "Download the Android build": "Androidビルドをダウンロード",
+    "ABOUT": "開発者",
+    "The developer": "開発者について",
+    "TRANSMISSION INCOMING": "通信受信中",
+    "MACHINA OF THE": "果てしまい",
+    "UNFULFILLED FUTURE": "未来のマキナ",
+    "The future is yours to change...": "未来はあなたが変えるもの……",
+    "The future sent two soldiers as their last hope. They crash-landed in my apartment.": "未来は最後の希望として二人の兵士を送り込んだ。彼女たちは私のアパートに不時着した。",
+    "LOG_00 // LIVE FEED": "LOG_00 // ライブフィード",
+    "PLAYBACK": "再生",
+    "First, a demonstration": "まずはデモンストレーション",
+    "Gameplay footage from the Overworld scene, showcasing the Hacking menu (where captured enemies can be placed on the team to fight alongside you), the items screen (where you can see information about all the items in the game), the item-giving temporal anomalies and Points of Interest, and the Match-3 Battle System.": "オーバーワールドシーンのゲームプレイ映像です。ハッキングメニュー（捕獲した敵をチームに配置し、共に戦わせることができます）、アイテム画面（ゲーム内のすべてのアイテム情報を確認できます）、アイテムをくれる時間異常とポイント・オブ・インタレスト、そしてマッチ3バトルシステムを紹介しています。",
+    "FEED": "フィード",
+    "00:45 // PREVIEW": "00:45 // プレビュー",
+    "LOG_01 // FIELD DATA": "LOG_01 // フィールドデータ",
+    "B-CLASS": "Bクラス",
+    "MAP CAPTURE PENDING": "マップ画像準備中",
+    "Take control of the future, one step at a time. Venture outside, go to real world locations like convenience stores, and look for Points of Interest in a virtual map that will reward Inosuke with items and bring the trio closer to their goal. The map isn't a level. It's a real stretch of Kansai — convenience stores, side streets, the long way home — with FamilyMart and Lawson pins standing in for points of interest. Walk it with a virtual joystick, or on device with GPS.": "一歩ずつ、未来を手にしよう。外へ出て、コンビニなどの現実の場所を訪れ、仮想マップ上のポイント・オブ・インタレストを探そう。見つけるとイノスケはアイテムを手に入れ、三人は目標に近づく。マップはレベルではない。関西の実際の街並み――コンビニ、路地、いつもの帰り道――が広がり、ファミリーマートやローソンのピンがポイント・オブ・インタレストの代わりに立っている。バーチャルジョイスティックで歩いても、GPSを使った実機でもいい。",
+    "Walking is the progression. Lorelei's resource radar turns a trip to the store into a materials run for the ship's 4D printer, while fog hides salvage, temporal anomalies flicker overhead, and enemy scouts close in. Every step buys a little more future.": "歩くことが成長だ。ローレライの資源レーダーは、コンビニへの買い物を船の4Dプリンター用の素材集めに変える。霧は回収物を隠し、時間異常が頭上で明滅し、敵の斥候が迫ってくる。一歩ごとに、未来を少しずつ買い進めよう。",
+    "MAP DATA": "マップデータ",
+    "KANSEI REGION // POIs LIVE": "関西地方 // POI公開中",
+    "LOG_02 // COMBAT SYS": "LOG_02 // 戦闘システム",
+    "CORE": "コア",
+    "COMBAT CAPTURE PENDING": "戦闘画像準備中",
+    "Lorelei solved the problem of a civilian commanding an Avatar the way any future soldier would: she installed an app. Match three or more tiles of an equipped element and she fires; match five and the shot lands harder. The wrong element only clears the board.": "民間人がアバターを指揮するという問題を、ローレライは未来の兵士らしい方法で解決した。アプリを入れればいいのだ。装備した属性のタイルを3つ以上揃えると彼女が発砲し、5つ揃えれば一撃がより強力になる。間違った属性では盤面が消えるだけだ。",
+    "Heal tiles keep the shared HP pool alive. Hack tiles charge abilities — and enough charge lets you take an enemy instead of destroying it. Four element slots, five skills, one turn at a time. The war is won one match at a time.": "回復タイルは共有HPプールを保つ。ハックタイルは能力を充填し、十分に溜まれば敵を破壊する代わりに捕獲できる。4つの属性スロット、5つのスキル、そして一度に一ターン。戦争は一試合ずつ勝ち取るものだ。",
+    "COMBAT LOG": "戦闘ログ",
+    "7 TYPES / 5 SKILLS / CAPTURE": "7属性 / 5スキル / 捕獲",
+    "LOG_03 // TRANSMISSION": "LOG_03 // 通信",
+    "A-CLASS": "Aクラス",
+    "TRANSMISSION STILL PENDING": "通信解析中",
+    "Two strangers fall through a hole in the wall, chased by machines that call them rebel targets. One is an Avatar cyborg fighting a rogue AI. The other is her Machina — new to the job, unable to sync, and certain she's letting everyone down.": "二人の見知らぬ者が壁の穴から落ちてくる。彼女たちを反乱分子と呼ぶ機械に追われながら。一人は暴走したAIと戦うアバターのサイボーグ。もう一人は彼女のマキナ――仕事に慣れず、シンクロもできず、みんなを失望させていると信じている。",
+    "Their ship is damaged, their way home is broken, and the resources they need are ordinary here. All that's left is a resource radar, a phone with a strange new app, and a guy who was supposed to be at work. Somehow, he's the one they need.": "船は損傷し、帰る道は断たれ、必要とする資源はここではありふれたものだ。残されたのは資源レーダー、奇妙な新アプリの入った携帯、そして本来なら仕事中のはずの男。どういうわけか、彼こそが必要な人だった。",
+    "SIGNAL STRENGTH": "信号強度",
+    "WEAK // COUPLER OFFLINE": "微弱 // カプラーオフライン",
+    "LOG_04 // [REDACTED]": "LOG_04 // [機密]",
+    "??-CLASS": "??クラス",
+    "[ SIGNAL LOST ]": "[ 信号喪失 ]",
+    "The official story is simple: an AI went rogue, and the Avatars are fighting it. That story is in every briefing. It's also the one thing nobody in the field believes anymore.": "公式の説明は単純だ。AIが暴走し、アバターたちがそれと戦っている。その話はあらゆる説明資料に載っている。そして現場で誰も信じなくなっている唯一の話でもある。",
+    "Some reports don't match the files. Some names were never filed at all. [DATA REDACTED] The question was never whether the AI can take the world — it's what it thinks it's owed.": "報告書とファイルが食い違うものもある。初めから記録されなかった名前もある。[データ抹消] 問題は、AIが世界を奪えるかどうかではない――AIが自分に何が当然与えられるべきだと思っているかだ。",
+    "DECRYPTION": "復号化",
+    "LOG_05 // PERSONNEL FILE": "LOG_05 // 人事情報ファイル",
+    "RESTRICTED": "機密",
+    "Three names in the file": "ファイルに記された3つの名前",
+    "Kurogane Inosuke dropped out of robotics, took a job at the convenience store, and never told his parents. He can sync with an Avatar better than people who trained for it. Nobody has explained why yet.": "クロガネ・イノスケはロボティクス学科を中退し、コンビニで働き始め、それを両親に告げていない。彼は訓練を受けた者たちよりも上手くアバターとシンクロできる。その理由はいまだ誰も説明できていない。",
+    "Sairen Lorelei (SRL-2509) is an Avatar cyborg with a resource radar, a dry delivery, and an order to help humans take their planet back. Tethys is her new Machina — sure the war is \"super-chill,\" and apologizing for not being useful. The remaining files are sealed. [RESTRICTED]": "サイレン・ローレライ（SRL-2509）は、資源レーダーと乾いた口調、そして人類が惑星を取り戻すのを助けろという命令を持つアバターのサイボーグ。テティスは彼女の新しいマキナ――戦争は「めっちゃ余裕」だと思い、役に立てないことを謝ってばかりいる。残りのファイルは封印されている。[機密]",
+    "PERSONNEL": "人員",
+    "3 IDENTIFIED // ???": "3名確認済み // ???",
+    "LOG_06 // SYSTEMS ONLINE": "LOG_06 // システム稼働中",
+    "BUILD v0.5.2": "ビルド v0.5.2",
+    "What's in the build": "ビルドの中身",
+    "BUILD CAPTURE PENDING": "ビルド画像準備中",
+    "Three pillars: a real-map overworld you explore on foot, a match-3 battle system with elements and capture, and a story played out with staged VRM characters. Around them sit main and side quests, an inventory, a story-gated shop, synthesis, and a tile-digging salvage minigame.": "三本の柱：徒歩で探索する実地図のオーバーワールド、属性と捕獲を備えたマッチ3バトルシステム、そして配置されたVRMキャラクターで紡がれる物語。その周囲にはメイン／サブクエスト、インベントリ、物語進行で解放されるショップ、合成、タイル掘り回収ミニゲームがある。",
+    "English and Japanese UI. Autosave. An Android build and a browser build at v0.5.2. Built in Unity 6 with VRM avatars and a 3D map — a one-person project, still growing.": "英語・日本語のUI。オートセーブ。v0.5.2のAndroidビルドとブラウザビルド。Unity 6でVRMアバターと3Dマップを用いて制作された、まだ成長中の一人開発プロジェクト。",
+    "SYSTEMS": "システム",
+    "ONLINE // v0.5.2": "稼働中 // v0.5.2",
+    "LOG_07 // DOWNLOAD": "LOG_07 // ダウンロード",
+    "ANDROID": "Android",
+    "Take the build with you": "ビルドを手元に",
+    "Alternatively, download one of the latest .apk here (Android only):": "あるいは、こちらから最新の .apk ファイルのいずれかをダウンロードしてください（Androidのみ）：",
+    "Machina v0.5.4 Android build": "Machina v0.5.4 Android版",
+    "Machina v0.5.3 Android build": "Machina v0.5.3 Android版",
+    "BUILD ARCHIVE": "ビルドアーカイブ",
+    "APK // ANDROID": "APK // Android",
+    "ABOUT THE DEVELOPER": "開発者について",
+    "Computer engineer, kung-fu enthusiast, aspiring GameDev and Fullstack Padawan. Coding is my passion, project management is my mistress.": "コンピュータエンジニア、カンフー愛好家、ゲーム開発とフルスタックを目指すパダワン。コーディングが情熱、プロジェクト管理はいとしの存在。",
+    "Source code": "ソースコード",
+    "Back to the portfolio": "ポートフォリオに戻る",
+    "MACHINA OF THE UNFULFILLED FUTURE — TRANSMISSION ENDS": "果てしまい未来のマキナ ― 通信終了"
+  },
+  "attributes": {
+    "title": {
+      "YouTube video player": "YouTube動画プレーヤー"
+    },
+    "alt": {
+      "Lorelei, Tethys and Inosuke sitting outside a convenience store": "コンビニの外に座るローレライ、テティス、イノスケ",
+      "Brian Confessor avatar": "Brian Confessorのアバター"
+    },
+    "aria-label": {
+      "Language": "言語"
+    }
+  },
+  "titles": {
+    "en": "Machina of the Unfulfilled Future",
+    "ja": "果てしまい未来のマキナ"
+  }
+}
+</script>
+<script id="i18n-script">
+(function () {
+  "use strict";
+
+  var data = JSON.parse(document.getElementById("i18n-data").textContent);
+  var translations = data.translations;
+  var root = document.documentElement;
+  var radios = document.querySelectorAll('input[name="language"]');
+  var originalNodes = [];
+
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    var node = walker.currentNode;
+    var parent = node.parentNode;
+    if (parent && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.nodeName)) continue;
+    var raw = node.nodeValue;
+    var key = raw.trim().replace(/\s+/g, " ");
+    if (key && Object.prototype.hasOwnProperty.call(translations, key)) {
+      originalNodes.push({ node: node, original: raw, key: key });
+    }
+  }
+
+  var attributeNodes = [];
+  Object.keys(data.attributes).forEach(function (attr) {
+    var map = data.attributes[attr];
+    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      var value = el.getAttribute(attr);
+      if (Object.prototype.hasOwnProperty.call(map, value)) {
+        attributeNodes.push({ el: el, attr: attr, original: value, key: value });
+      }
+    });
+  });
+
+  var dataTextNodes = [];
+  document.querySelectorAll("[data-text]").forEach(function (el) {
+    var value = el.getAttribute("data-text");
+    var key = value.trim().replace(/\s+/g, " ");
+    if (Object.prototype.hasOwnProperty.call(translations, key)) {
+      dataTextNodes.push({ el: el, original: value, key: key });
+    }
+  });
+
+  function setLanguage(language) {
+    var japanese = language === "ja";
+
+    originalNodes.forEach(function (entry) {
+      var leading = entry.original.match(/^\s*/)[0];
+      var trailing = entry.original.match(/\s*$/)[0];
+      entry.node.nodeValue = japanese ? leading + translations[entry.key] + trailing : entry.original;
+    });
+
+    attributeNodes.forEach(function (entry) {
+      entry.el.setAttribute(entry.attr, japanese ? data.attributes[entry.attr][entry.key] : entry.original);
+    });
+
+    dataTextNodes.forEach(function (entry) {
+      entry.el.setAttribute("data-text", japanese ? translations[entry.key] : entry.original);
+    });
+
+    root.lang = japanese ? "ja" : "en";
+    document.body.classList.toggle("lang-ja", japanese);
+    document.title = japanese ? data.titles.ja : data.titles.en;
+
+    var burger = document.getElementById("burgerBtn");
+    if (burger) {
+      var open = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-label", japanese
+        ? (open ? "ナビゲーションを閉じる" : "ナビゲーションを開く")
+        : (open ? "Close navigation" : "Open navigation"));
+    }
+
+    radios.forEach(function (radio) { radio.checked = radio.value === language; });
+    try { localStorage.setItem("language", language); } catch (e) {}
+  }
+
+  radios.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      if (radio.checked) setLanguage(radio.value);
+    });
+  });
+
+  var preferred = "en";
+  try {
+    var savedLanguage = localStorage.getItem("language");
+    if (savedLanguage === "en" || savedLanguage === "ja") preferred = savedLanguage;
+  } catch (e) {}
+  setLanguage(preferred);
+})();
 </script>
 
 </body>
